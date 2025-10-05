@@ -85,11 +85,29 @@ def fetch_daily_extended_forecast(location_key: str) -> Optional[dict]:
 
 
 def fetch_hourly_forecast(location_key: str, hours: int = 120) -> Optional[dict]:
-    """Obtiene pronóstico horario (120h o 240h) para estimar promedios."""
+    """Obtiene pronóstico horario con granularidad adaptativa (12h, 24h, 72h, 120h, 240h)."""
 
-    valid_hours = 240 if hours > 120 else 120
+    if hours <= 12:
+        valid_hours = 12
+    elif hours <= 24:
+        valid_hours = 24
+    elif hours <= 72:
+        valid_hours = 72
+    elif hours <= 120:
+        valid_hours = 120
+    else:
+        valid_hours = 240
     endpoint = f"forecasts/v1/hourly/{valid_hours}hour/{location_key}"
     cache_name = f"hourly_{valid_hours}_{location_key}"
+    params = {"details": "true"}
+    return _perform_request(endpoint, cache_name, params=params)
+
+
+def fetch_current_conditions(location_key: str) -> Optional[dict]:
+    """Obtiene las condiciones actuales detalladas para una ubicación."""
+
+    endpoint = f"currentconditions/v1/{location_key}"
+    cache_name = f"current_{location_key}"
     params = {"details": "true"}
     return _perform_request(endpoint, cache_name, params=params)
 

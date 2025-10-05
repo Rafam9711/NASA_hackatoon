@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: #f9fafb;
+  font-family: var(--font-inter), "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+#video-bg {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  z-index: -100;
+  object-fit: cover;
+}
+
+.video-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: -99;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.filter-btn.selected {
+  background-color: #3b82f6;
+  color: #fff;
+}
+
+.flatpickr-calendar {
+  background-color: #1f2937;
+  border-color: #4b5563;
+  border-radius: 0.75rem;
+}
+
+.flatpickr-day {
+  color: #f9fafb;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange {
+  background-color: #3b82f6;
+  border-color: #3b82f6;
+  color: #fff;
+}
+
+.flatpickr-day:hover {
+  background-color: #374151;
+  color: #fff;
+}
+
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.nextMonthDay {
+  color: #6b7280;
+}
+
+.flatpickr-weekday {
+  color: #9ca3af;
+}
+
+.flatpickr-months .flatpickr-month,
+.flatpickr-current-month .flatpickr-monthDropdown-months {
+  color: #f9fafb;
+  fill: #f9fafb;
+}
+
+.flatpickr-months .arrowUp:after {
+  border-bottom-color: #f9fafb;
+}
+
+.flatpickr-months .arrowDown:after {
+  border-top-color: #f9fafb;
+}
+
+.numInput,
+.flatpickr-current-month .numInputWrapper {
+  color: #f9fafb;
+}
+
+.numInput {
+  background: transparent;
+}
+
+.flatpickr-monthDropdown-month {
+  color: #1f2937;
+}
+
+#map {
+  height: 100%;
+  min-height: 500px;
+  border-radius: 1rem;
+}
