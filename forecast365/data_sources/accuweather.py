@@ -208,3 +208,18 @@ def assemble_accuweather_forecast(location_key: str) -> Dict[datetime, Dict[str,
 
 
 # TODO: Agregar integración con otros proveedores estacionales (ECMWF/CFS) para horizontes >45d.
+
+
+def search_location(query: str) -> Optional[list]:
+    """Busca ubicaciones por nombre usando la API de AccuWeather."""
+    
+    if not config.ACCU_API_KEY:
+        LOGGER.info("No hay API key de AccuWeather. No se puede buscar ubicaciones.")
+        return None
+
+    endpoint = "locations/v1/cities/search"
+    cache_name = f"search_{query.replace(' ', '_').lower()}"
+    params = {"q": query}
+    
+    result = _perform_request(endpoint, cache_name, params=params)
+    return result if isinstance(result, list) else None

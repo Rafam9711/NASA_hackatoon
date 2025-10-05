@@ -48,6 +48,75 @@ body {
   color: #fff;
 }
 
+/* Estilos para la sección personalizada */
+.location-preset.selected {
+  background-color: #3b82f6 !important;
+  transform: scale(1.05);
+}
+
+.location-preset:hover {
+  transform: scale(1.02);
+  transition: all 0.2s ease;
+}
+
+.prediction-calendar-day {
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.prediction-calendar-day:hover {
+  transform: scale(1.1);
+  z-index: 10;
+}
+
+.prediction-calendar-day.high-rain {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8) !important;
+}
+
+.prediction-calendar-day.medium-rain {
+  background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+}
+
+.prediction-calendar-day.low-rain {
+  background: linear-gradient(135deg, #10b981, #047857) !important;
+}
+
+.prediction-status-loading {
+  background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 50%, #3b82f6 100%);
+  background-size: 200% 100%;
+  animation: gradient-shift 2s ease-in-out infinite;
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Mejoras responsivas para la sección personalizada */
+@media (max-width: 1024px) {
+  #page-personalizado .grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  #page-personalizado aside {
+    order: 2;
+  }
+  
+  #page-personalizado main {
+    order: 1;
+  }
+}
+
+/* Animaciones suaves */
+.custom-transition {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.custom-button-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
 .flatpickr-calendar {
   background-color: #1f2937;
   border-color: #4b5563;
@@ -111,4 +180,184 @@ body {
   height: 100%;
   min-height: 500px;
   border-radius: 1rem;
+}
+
+/* Estilos para predicción de eventos */
+.event-prediction-card {
+  background: linear-gradient(135deg, rgba(31, 41, 55, 0.9), rgba(17, 24, 39, 0.9));
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(75, 85, 99, 0.3);
+  border-radius: 1rem;
+  padding: 2rem;
+  margin: 1rem 0;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.event-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid rgba(59, 130, 246, 0.3);
+}
+
+.event-header h2 {
+  color: #f9fafb;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.event-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.event-date strong {
+  color: #3b82f6;
+  font-size: 1.2rem;
+}
+
+.days-until {
+  color: #9ca3af;
+  font-size: 0.875rem;
+  background: rgba(75, 85, 99, 0.3);
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.5rem;
+}
+
+.prediction-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 0.75rem;
+  border: 2px solid;
+  background: rgba(17, 24, 39, 0.8);
+}
+
+.prediction-main.rain-alert {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.prediction-main.no-rain {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.prediction-icon {
+  font-size: 3rem;
+}
+
+.prediction-status h3 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.rain-alert .prediction-status h3 {
+  color: #ef4444;
+}
+
+.no-rain .prediction-status h3 {
+  color: #10b981;
+}
+
+.confidence {
+  color: #9ca3af;
+  font-size: 0.875rem;
+}
+
+.event-message {
+  text-align: center;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 0.5rem;
+  border-left: 4px solid #3b82f6;
+}
+
+.event-message p {
+  color: #f9fafb;
+  font-size: 1rem;
+}
+
+.event-recommendations {
+  margin: 1.5rem 0;
+}
+
+.event-recommendations h4 {
+  color: #f9fafb;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.event-recommendations ul {
+  list-style: none;
+  padding: 0;
+}
+
+.event-recommendations li {
+  color: #d1d5db;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(75, 85, 99, 0.3);
+}
+
+.event-recommendations li:last-child {
+  border-bottom: none;
+}
+
+.technical-details {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(75, 85, 99, 0.3);
+}
+
+.technical-details h4 {
+  color: #f9fafb;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.weather-indices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+}
+
+.index-item {
+  background: rgba(75, 85, 99, 0.3);
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  text-align: center;
+}
+
+.index-item span {
+  color: #d1d5db;
+  font-size: 0.875rem;
+}
+
+/* Responsividad para móviles */
+@media (max-width: 640px) {
+  .event-prediction-card {
+    padding: 1rem;
+    margin: 0.5rem 0;
+  }
+  
+  .prediction-main {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .prediction-icon {
+    font-size: 2.5rem;
+  }
+  
+  .weather-indices {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }

@@ -68,11 +68,18 @@ def generate_forecast(
         if not logger.handlers:
             logger.addHandler(logging.NullHandler())
 
+    logger.info("🔥 CARGANDO MODELO RANDOMFOREST...")
+    logger.info(f"📁 Archivo: {config.MODEL_PATH}")
+    
     model = load_model()
+    logger.info(f"✅ Modelo cargado exitosamente: {type(model).__name__}")
+    
     feature_list = extract_feature_list(model)
+    logger.info(f"📊 Features del modelo: {len(feature_list)} columnas")
+    logger.info(f"🎯 Features principales: {feature_list[:5]}...")
 
     historical = load_historical_dataset()
-    logger.info("Histórico disponible hasta %s", historical["date"].max().date())
+    logger.info("📈 Histórico disponible hasta %s", historical["date"].max().date())
 
     forecast_df = build_forecast_dataframe(
         horizon=horizon,
