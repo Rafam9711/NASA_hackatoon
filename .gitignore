@@ -1,0 +1,53 @@
+# Python caches and compiled files
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+.envrc
+
+# Packaging artifacts
+*.egg-info/
+*.egg
+build/
+dist/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment variables
+.env
+.env.*
+*.env
+
+# Cache directories
+.cache/
+forecast365/cache/
+weather_data_retriever/weather_data_retriever.egg-info/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# LibreOffice lock files
+.~lock.*#
+
+# Weather data retriever dev envs
+weather_data_retriever/.venv/
+weather_data_retriever/nasa/

@@ -1,0 +1,61 @@
+[
+  {
+    "Key": "123456",
+    "LocalizedName": "Ciudad de México",
+    "EnglishName": "Mexico City",
+    "Country": {
+      "ID": "MX",
+      "LocalizedName": "México",
+      "EnglishName": "Mexico"
+    },
+    "TimeZone": {
+      "Code": "CST",
+      "Name": "Central Standard Time",
+      "GmtOffset": -6,
+      "IsDaylightSaving": false,
+      "NextOffsetChange": "2025-03-08T02:00:00Z"
+    },
+    "GeoPosition": {
+      "Elevation": {
+        "Metric": {
+          "UnitType": 0,
+          "Value": 2240,
+          "Unit": "m"
+        },
+        "Imperial": {
+          "UnitType": 0,
+          "Value": 7348,
+          "Unit": "ft"
+        }
+      },
+      "Latitude": 19.432608,
+      "Longitude": -99.133209
+    },
+    "LocalObservationDateTime": "2025-10-04T15:00:00Z",
+    "EpochTime": 1696420800,
+    "WeatherText": "Cielos despejados",
+    "WeatherIcon": 1,
+    "HasPrecipitation": false,
+    "PrecipitationType": "None",
+    "IsDayTime": true,
+    "Temperature": {
+      "Metric": {
+        "UnitType": 0,
+        "Value": 22,
+        "Unit": "C"
+      },
+      "Imperial": {
+        "UnitType": 0,
+        "Value": 71.6,
+        "Unit": "F"
+      }
+    },
+    "MobileLink": "https://www.weather.com/es-MX/clima/hoy/l/19.43,-99.13",
+    "Link": "https://www.weather.com/es-MX/clima/hoy/l/19.43,-99.13",
+    "LocalSource": {
+      "Id": 1001,
+      "Name": "Servicio Meteorológico Nacional",
+      "WeatherCode": "1000"
+    }
+  }
+]
